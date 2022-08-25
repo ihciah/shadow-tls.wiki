@@ -25,3 +25,4 @@ Case4:
 2. CPU cost is a little bit high I think. The cost comes from 2 sides: memory copy and syscall(including switching), and I guess the memory copy is the biggest reason. Later we will try to implement copy with `splice` or ebpf to save the cost.
 3. Since we only have one buffer, we can only read then write on one relay half, which will cause transfer latency becomes bigger. But I think it is not a big problem. We may use double buffer to make it better.
 4. It will make tinc cpu goes high and I don't know why...
+5. Since we use only 1 connection, io_uring may not show big advantage.

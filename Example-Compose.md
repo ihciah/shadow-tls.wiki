@@ -26,6 +26,7 @@ services:
       - LISTEN=0.0.0.0:8443
       - SERVER=127.0.0.1:24000
       - TLS=cloud.tencent.com:443
+      - PASSWORD=CHANGE_IT
 ```
 And the client side(you can deploy it in your private network or vps inside the country):
 
@@ -41,6 +42,7 @@ services:
       - LISTEN=0.0.0.0:3443
       - SERVER=your_vps_ip:8443
       - TLS=cloud.tencent.com
+      - PASSWORD=CHANGE_IT
 ```
 
 Then connect `cn_vps:3443` with shadowsocks protocol on your mobile phones or PCs will work.

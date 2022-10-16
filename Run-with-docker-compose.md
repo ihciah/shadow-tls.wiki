@@ -30,6 +30,7 @@ services:
       - TLS=cloud.tencent.com:443
       - PASSWORD=CHANGE_IT
 ```
+
 And the client side(you can deploy it in your private network or vps inside the country):
 
 ```yaml
@@ -48,6 +49,8 @@ services:
 ```
 
 Then connect `cn_vps:3443` with shadowsocks protocol on your mobile phones or PCs will work.
+
+Note: If you use shadowrocket, you don't need to run this client. Just configure it as described [here](https://github.com/ihciah/shadow-tls/issues/29#issuecomment-1279966160).
 
 ## How to Choose TLS Server
 1. Low latency: Test on your vps to make sure the destination is with low latency. You can do the checking with ping for simple, but with curl will be more accurate.

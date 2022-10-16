@@ -1,3 +1,5 @@
+# Notice: This page is outdated.
+
 # Simple banchmark
 Tested under lightsail 1Core 512M VPS(`5.10.0-17-cloud-amd64 #1 SMP Debian 5.10.136-1 (2022-08-13) x86_64 GNU/Linux`).
 

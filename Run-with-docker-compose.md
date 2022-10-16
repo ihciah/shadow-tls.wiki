@@ -1,6 +1,8 @@
 ## Aboud docker-compose
 With a file named as `docker-compose.yml` you can run `docker-compose up -d` or `docker-compose down` in the same folder to start or stop the service.
 
+You can install docker and docker-compose to use it.
+
 ## Example Compose Files
 Here is a sample server(a shadowsocks with a shadow-tls), run it on your remote vps:
 

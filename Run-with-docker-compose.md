@@ -56,3 +56,5 @@ Note: If you use shadowrocket, you don't need to run this client. Just configure
 1. Low latency: Test on your vps to make sure the destination is with low latency. You can do the checking with ping for simple, but with curl will be more accurate.
 2. Trusted by the firewall: It must be a legal service, and widely used.
 3. Using TLS servers that support tls1.3 can reduce latency. You can test it will curl setting tls version: `curl -I --tlsv1.3 --tls-max 1.3 -vvv https://example.com`.
+
+Not much servers support tls1.3. But you can alway trust services by *宇宙厂* :)

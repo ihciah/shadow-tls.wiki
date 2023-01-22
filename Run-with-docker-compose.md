@@ -58,3 +58,10 @@ Note: If you use shadowrocket, you don't need to run this client. Just configure
 3. Using TLS servers that support tls1.3 can reduce latency. You can test it will curl setting tls version: `curl -I --tlsv1.3 --tls-max 1.3 -vvv https://example.com`.
 
 Not much servers support tls1.3. But you can alway trust services by *宇宙厂* :)
+
+## File IO Performance Issue
+By default, shadow-tls use `INFO` log level.
+
+For io performance, you can change it to `ERROR` by setting an environment variable `RUST_LOG=error`. 
+
+It is recommended after you make sure everything works fine. It will only print error info if you change it this way.

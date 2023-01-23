@@ -1,10 +1,10 @@
 I, as a MacOS user, use shadowtls in this way.
 
-1. First download shadow-tls binary into `~/shadowtls`.
+1. First download shadow-tls binary into `~/shadowtls` and rename it as `shadow-tls`.
 
-    For example `~/shadowtls/shadow-tls-aarch64-apple-darwin`(x86_64 users should download x86_64 binary).
+    For example download `shadow-tls-aarch64-apple-darwin`(x86_64 users should download x86_64 binary) as `~/shadowtls/shadow-tls`.
 
-    Then `chmod +x ~/shadowtls/shadow-tls-aarch64-apple-darwin`.
+    Then `chmod +x ~/shadowtls/shadow-tls`.
 
 2. Create plists for each of your servers.
 
@@ -28,7 +28,7 @@ I, as a MacOS user, use shadowtls in this way.
 
     <key>ProgramArguments</key>
     <array>
-      <string>/Users/ihciah/shadowtls/shadow-tls-aarch64-apple-darwin</string>
+      <string>/Users/ihciah/shadowtls/shadow-tls</string>
       <string>client</string>
       <string>--server</string>
       <string>xx.xx.xx.xx:xx</string>

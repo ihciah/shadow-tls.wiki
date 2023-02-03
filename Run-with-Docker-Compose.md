@@ -50,18 +50,4 @@ services:
 
 Then connect `cn_vps:3443` with shadowsocks protocol on your mobile phones or PCs will work.
 
-Note: If you use shadowrocket, you don't need to run this client. Just configure it as described [here](https://github.com/ihciah/shadow-tls/issues/29#issuecomment-1279966160).
-
-## How to Choose TLS Server
-1. Low latency: Test on your vps to make sure the destination is with low latency. You can do the checking with ping for simple, but with curl will be more accurate.
-2. Trusted by the firewall: It must be a legal service, and widely used.
-3. Using TLS servers that support tls1.3 can reduce latency. You can test it will curl setting tls version: `curl -I --tlsv1.3 --tls-max 1.3 -vvv https://example.com`.
-
-Not much servers support tls1.3. But you can alway trust services by *宇宙厂* :)
-
-## File IO Performance Issue
-By default, shadow-tls use `INFO` log level.
-
-For io performance, you can change it to `ERROR` by setting an environment variable `RUST_LOG=error`. 
-
-It is recommended after you make sure everything works fine. It will only print error info if you change it this way.
+Note: If you use shadowrocket, you don't need to run this client. Just configure it as described [here](https://github.com/ihciah/shadow-tls/issues/29#issuecomment-1279966160). But after my test this implementation sometimes doesn't work properly.

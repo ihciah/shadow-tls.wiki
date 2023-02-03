@@ -30,3 +30,17 @@ Pass global parameters first(if any), then mode, then mode parameters. For examp
 
 ## With Docker Compose
 You can set the parameters above with env. Here(https://github.com/ihciah/shadow-tls/blob/master/docker-compose.yml) is an example. Modify it and run it with `docker-compose up -d`.
+
+# How to Choose TLS Handshake Server
+1. Low latency: Test on your vps to make sure the destination is with low latency. You can do the checking with ping for simple, but with curl will be more accurate.
+2. Trusted by the firewall: It must be a legal service, and widely used.
+3. Using TLS servers that support tls1.3 can reduce latency. You can test it will curl setting tls version: `curl -I --tlsv1.3 --tls-max 1.3 -vvv https://example.com`.
+
+Not much servers support tls1.3. But you can alway trust services by *宇宙厂* :)
+
+# File IO Performance Issue
+By default, shadow-tls use `INFO` log level.
+
+For io performance, you can change it to `ERROR` by setting an environment variable `RUST_LOG=error`.
+
+It is recommended after you make sure everything works fine. It will only print error info if you change it this way.

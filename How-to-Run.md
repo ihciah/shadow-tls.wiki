@@ -10,15 +10,15 @@ There are 2 ways to run, run with docker or run binary directly.
 
 ## Parameters
 Global parameters(`shadow-tls --help`):
-- `-t, --threads <THREADS>`: Set thread count manually. Normally you don't have to set it.
-- `-d, --disable-nodelay`: Disable TCP_NODELAY. Unless you know what you are doing, do not use this parameter.
+- `-t, --threads <THREADS>`: (optional)Set thread count manually. Normally you don't have to set it.
+- `-d, --disable-nodelay`: (optional)Disable TCP_NODELAY. Unless you know what you are doing, do not use this parameter.
 
 Client Mode(`shadow-tls client --help`):
 - `--listen <LISTEN>`: Listen address(with port). Usually this port is used by shadowsocks client.
 - `--server <SERVER_ADDR>`: ShadowTLS server address(with port).
 - `--sni <TLS_NAMES>`: SNI list. You can provide multiple SNIs like `captive.apple.com;cloud.tencent.com`. Different SNIs are seprated by `;`.
 - `--password <PASSWORD>`: Must be the same as the ShadowTLS server.
-- `--alpn <ALPN>`: Set ALPN ext. Unless you know what you are doing, do not use this parameter.
+- `--alpn <ALPN>`: (optional)Set ALPN ext. You can set multiple ALPN seprated by `;`. Unless you know what you are doing, do not use this parameter.
 
 Server Mode(`shadow-tls server --help`):
 - `--listen <LISTEN>`: Listen address(with port).
@@ -28,8 +28,45 @@ Server Mode(`shadow-tls server --help`):
 
 Pass global parameters first(if any), then mode, then mode parameters. For example: `shadow-tls --threads 1 server --listen 0.0.0.0:4430 --server 127.0.0.1:8888 --tls captive.apple.com --password 1`.
 
-## With Docker Compose
-You can set the parameters above with env. Here(https://github.com/ihciah/shadow-tls/blob/master/docker-compose.yml) is an example. Modify it and run it with `docker-compose up -d`.
+## Recommended Practice
+### Server Side
+On server side you need to run both shadowsocks and shadow-tls. You can start both of them manually, or with systemd.
+
+The easiest way is running them with docker-compose. Install docker and docker-compose if you don't have them.
+
+Then copy [the example file](https://github.com/ihciah/shadow-tls/blob/master/docker-compose.yml) to your server and edit it. Then run it with `docker-compose up -d`.
+
+### Client Side
+You need to run both shadow-tls and shadowsocks client. There are serveal ways to start them.
+#### Generic Way
+1. Start shadow-tls client on a server inside the firewall, then connect it on any device with shadowsocks protocol. This requires you to have an additional server with public ip and sufficient bandwidth, you may have to pay for additional traffic.
+
+#### For Linux Users
+1. (Recommended)[Run shadow-tls client with docker-compose](https://github.com/ihciah/shadow-tls/wiki/Run-with-Docker-Compose).
+2. Manually start the binary.
+
+#### For MacOS Users
+1. (Recommended)[Start the binary automatially](https://github.com/ihciah/shadow-tls/wiki/Run-Client-Daemon-on-MacOS).
+2. Manually start the binary.
+3. [Run shadow-tls client with docker-compose](https://github.com/ihciah/shadow-tls/wiki/Run-with-Docker-Compose). Note: you have to modify the network mode because docker on MacOS does not support host mode. It is not efficient enough since docker started a linux kernel in vm and forward the traffic.
+4. Use supported client:
+    1. Surge for Mac: I heard the surge supported our protocol, but I cannot afford it:(
+    2. [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta): But I haven't tried it.
+    3. [v2ray_simple](https://github.com/e1732a364fed/v2ray_simple): I haven't tried either.
+    4. [sing-box](https://github.com/SagerNet/sing-box): A good implementation. I haven't tried either.
+
+#### For Windows Users
+1. We don't have windows support since our runtime Monoio does not support it yet. So you can only use WSL or docker on windows to run our binary.
+2. (Recommended)Use supported client mentioned in the previous paragraph(other implementations).
+
+#### For Android Users
+1. (Recommended)Use supported client.
+2. Run our binary with terminal and use any client that support shadowsocks.
+
+#### For iOS Users
+1. (Recommended)Use supported client.
+    1. ShadowRocket: It works but maybe with bugs. Under my testing, using SNI like `www-jp.feishu.cn` cannot work properly, but with `captive.apple.com` works.
+    2. Surge: I heard the surge supported our protocol, but I cannot afford it:(
 
 # How to Choose TLS Handshake Server
 1. Low latency: Test on your vps to make sure the destination is with low latency. You can do the checking with ping for simple, but with curl will be more accurate.

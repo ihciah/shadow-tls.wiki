@@ -12,6 +12,7 @@ There are 2 ways to run, run with docker or run binary directly.
 Global parameters(`shadow-tls --help`):
 - `-t, --threads <THREADS>`: (optional)Set thread count manually. Normally you don't have to set it.
 - `-d, --disable-nodelay`: (optional)Disable TCP_NODELAY. Unless you know what you are doing, do not use this parameter.
+- `--v3`: (optional)Enable V3 protocol. If you enable it, it must be enabled on both sides. On next major version, this parameter will be removed, and v3 will be enabled by default.
 
 Client Mode(`shadow-tls client --help`):
 - `--listen <LISTEN>`: Listen address(with port). Usually this port is used by shadowsocks client.

@@ -23,6 +23,17 @@ Note: V3 protocol will be enabled by default on next major version(But you will 
 
 Limitation: V3 protocol only support handshake server with TLS1.3. Use `openssl s_client -tls1_3 -connect example.com:443` to check if TLS1.3 is supported.
 
+## Services that Support TLS1.3
+- upyun.com
+- sns-video-hw.xhscdn.com
+- sns-img-qc.xhscdn.com
+- p9-dy.byteimg.com
+- feishu.cn
+- douyin.com
+- toutiao.com
+- v6-dy-y.ixigua.com
+- ...
+
 # Difference with other verisons
 | Versions                     |  V1  |  V2  |  V3
 | ----                         | ---- | ---- | ----
@@ -36,7 +47,6 @@ Limitation: V3 protocol only support handshake server with TLS1.3. Use `openssl 
 | Anti Active Detection        |  ❌  |  ✅  |  ✅
 | Anti Hijacking               |  ❌  |  ❌  |  ✅
 | Use TLS1.2 Handshake Server  |  ✅  |  ✅  |  ❌
-
 
 # Protocol Details and Implement Guide
 [English Version](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-en.md) | [中文版本](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-zh.md)

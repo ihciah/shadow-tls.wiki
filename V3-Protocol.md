@@ -19,7 +19,9 @@ If enabled, it must be enabled on both sides.
 1. For command line users, add `--v3` parameter.
 2. For docker users, add `V3=1` environment.
 
-Note: V3 protocol will be enabled by default on next major version.
+Note: V3 protocol will be enabled by default on next major version(But you will be still able to use v2 by adding `--v2`).
+
+Limitation: V3 protocol only support handshake server with TLS1.3. Use `openssl s_client -tls1_3 -connect example.com:443` to check if TLS1.3 is supported.
 
 # Difference with other verisons
 | Versions                     |  V1  |  V2  |  V3
@@ -33,6 +35,7 @@ Note: V3 protocol will be enabled by default on next major version.
 | Anti Replay                  |  ✅  |  ✅  |  ✅
 | Anti Active Detection        |  ❌  |  ✅  |  ✅
 | Anti Hijacking               |  ❌  |  ❌  |  ✅
+| Use TLS1.2 Handshake Server  |  ✅  |  ✅  |  ❌
 
 
 # Protocol Details and Implement Guide

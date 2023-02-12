@@ -1,3 +1,6 @@
+# Status
+Unstable now. Protocol and implementation may change.
+
 # Deisgn Goal
 V3 protocol is designed to:
 1. Defense against traffic hijacking

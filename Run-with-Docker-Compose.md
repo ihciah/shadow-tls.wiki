@@ -51,3 +51,9 @@ services:
 Then connect `cn_vps:3443` with shadowsocks protocol on your mobile phones or PCs will work.
 
 Note: If you use shadowrocket, you don't need to run this client. Just configure it as described [here](https://github.com/ihciah/shadow-tls/issues/29#issuecomment-1279966160). But after my test this implementation sometimes doesn't work properly.
+
+## Alternative Images
+We automatically push the image to multiple registries. You can choose to use the fastest one.
+1. `ghcr.io/ihciah/shadow-tls`
+2. `ihciah/shadow-tls`
+3. `registry.gitlab.com/ihciah/shadow-tls`

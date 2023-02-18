@@ -76,12 +76,20 @@ You need to run both shadow-tls and shadowsocks client. There are serveal ways t
 
 Not much servers support tls1.3. But you can alway trust services by *宇宙厂* :)
 
-# Change Log Level
+# Better Performance
+## Change Log Level
 By default, shadow-tls use `INFO` log level.
 
 For io performance, you can change it to `ERROR` by setting an environment variable `RUST_LOG=error`.
 
 It is recommended after you make sure everything works fine. It will only print error info if you change it this way.
+
+## Disable seccomp
+If you use docker, seccomp will be enabled by default. You can disable it for better performance by adding these into `docker-compose.yml`:
+```
+    security_opt:
+      - seccomp:unconfined
+```
 
 # Common Issues
 1. `unable to build monoio runtime`, `OutOfMemory`: Since we use io-uring when available, we need lock some memory. But on some linux the default lock memory limitation is far from enough. There are 2 ways to solve it:

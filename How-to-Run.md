@@ -88,3 +88,7 @@ It is recommended after you make sure everything works fine. It will only print 
     1. (Recommended)Set a larger limitation: [Link](https://github.com/bytedance/monoio/blob/master/docs/en/memlock.md) | [中文链接](https://github.com/bytedance/monoio/blob/master/docs/zh/memlock.md) | [Another related issue](https://github.com/ihciah/shadow-tls/issues/37)
     2. Disable io-uring and use epoll: Set env `MONOIO_FORCE_LEGACY_DRIVER=1`. With this env, the cpu usage may become a little bit higher.
 2. I want to use port 443, but it is already used by nginx: Shadow-tls support multiple SNI now, so it can be used as a SNI proxy. Let your nginx listen on `127.0.0.1:8443`, and use tls settings like `your.domain:127.0.0.1:8443;captive.apple.com;www.feishu.cn`.
+3. Pull image too slow: You can try to use another registry. We have pushed image to 3 registries:
+    1. `ghcr.io/ihciah/shadow-tls`
+    2. `ihciah/shadow-tls`
+    3. `registry.gitlab.com/ihciah/shadow-tls`

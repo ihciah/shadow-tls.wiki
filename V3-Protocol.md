@@ -24,6 +24,7 @@ Note: V3 protocol will be enabled by default on next major version(But you will 
 Limitation: V3 protocol only support handshake server with TLS1.3. Use `openssl s_client -tls1_3 -connect example.com:443` to check if TLS1.3 is supported.
 
 ## Services that Support TLS1.3
+- mp.weixin.qq.com
 - upyun.com
 - sns-video-hw.xhscdn.com
 - sns-img-qc.xhscdn.com

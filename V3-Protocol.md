@@ -25,6 +25,7 @@ Limitation: V3 protocol only support handshake server with TLS1.3. Use `openssl 
 
 ## Services that Support TLS1.3
 - mp.weixin.qq.com
+- coding.net
 - upyun.com
 - sns-video-hw.xhscdn.com
 - sns-img-qc.xhscdn.com

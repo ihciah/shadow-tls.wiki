@@ -29,11 +29,16 @@ Limitation: V3 protocol only support handshake server with TLS1.3. Use `openssl 
 - upyun.com
 - sns-video-hw.xhscdn.com
 - sns-img-qc.xhscdn.com
+- sns-video-qn.xhscdn.com
 - p9-dy.byteimg.com
+- p6-dy.byteimg.com
 - feishu.cn
 - douyin.com
 - toutiao.com
 - v6-dy-y.ixigua.com
+- hls3-akm.douyucdn.cn
+- publicassets.cdn-apple.com
+- weather-data.apple.com
 - ...
 
 # Difference with other verisons

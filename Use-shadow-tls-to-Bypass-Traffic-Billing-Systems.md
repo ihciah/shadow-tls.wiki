@@ -25,6 +25,6 @@ Do some checking first:
 3. Lookup these domain until find out a domain with public ip. Recheck and confirm it can be accessed.
 4. `curl -vvv --resolve domain:443:1.1.1.1 https://domain`: If it shows cloudflare certificate, the vulnerability can be confirmed.
 
-Use it:
+Use it(just choose one of these 2 solutions):
 1. Add the domain to server mapping and restart it(require network access), then config client to use it.
 2. Set the server with `wildcard-sni=authed` before you are going to lost network access(useful for airplane wifi). You can find available sni and use it in client directly.

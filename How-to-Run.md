@@ -51,7 +51,7 @@ You need to run both shadow-tls and shadowsocks client. There are serveal ways t
 2. Manually start the binary.
 3. [Run shadow-tls client with docker-compose](https://github.com/ihciah/shadow-tls/wiki/Run-with-Docker-Compose). Note: you have to modify the network mode because docker on MacOS does not support host mode. It is not efficient enough since docker started a linux kernel in vm and forward the traffic.
 4. Use supported client:
-    1. Surge for Mac: I heard the surge supported our protocol, but I cannot afford it:(
+    1. Surge for Mac: Only support v2 now([doc](https://manual.nssurge.com/policy/proxy.html)). Works correctly and easy to configure.
     2. [Clash.Meta](https://github.com/MetaCubeX/Clash.Meta): But I haven't tried it.
     3. [v2ray_simple](https://github.com/e1732a364fed/v2ray_simple): I haven't tried either.
     4. [sing-box](https://github.com/SagerNet/sing-box): A good implementation. I haven't tried either.
@@ -67,7 +67,7 @@ You need to run both shadow-tls and shadowsocks client. There are serveal ways t
 #### For iOS Users
 1. (Recommended)Use supported client.
     1. ShadowRocket: It works but maybe with bugs. Under my testing, using SNI like `www-jp.feishu.cn` cannot work properly, but with `captive.apple.com` works.
-    2. Surge: I heard the surge supported our protocol, but I cannot afford it:(
+    2. Surge: Only support v2 now([doc](https://manual.nssurge.com/policy/proxy.html)). Works correctly and easy to configure.
 
 # How to Choose TLS Handshake Server
 1. Low latency: Test on your vps to make sure the destination is with low latency. You can do the checking with ping for simple, but with curl will be more accurate.
@@ -100,3 +100,5 @@ If you use docker, seccomp will be enabled by default. You can disable it for be
     1. `ghcr.io/ihciah/shadow-tls`
     2. `ihciah/shadow-tls`
     3. `registry.gitlab.com/ihciah/shadow-tls`
+
+    Also, you can use docker hub mirrors.

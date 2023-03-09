@@ -37,18 +37,21 @@ Limitation: V3 protocol only support handshake server with TLS1.3. Use `openssl 
 - ...
 
 # Difference with other verisons
-| Versions                     |  V1  |  V2  |  V3
-| ----                         | ---- | ---- | ----
-| TLS Handshake                |  ✅  |  ✅  |  ✅
-| TLS Traffic Encapsulation    |  ❌  |  ✅  |  ✅
-| TLS Alert                    |  ❌  |  ❌  |  ✅
-| Traffic Integrity Check      |  ❌  |  ❌  |  ✅
-| Server Auth                  |  ❌  |  ✅  |  ✅
-| Client Auth                  |  ❌  |  ❌  |  ✅
-| Anti Replay                  |  ✅  |  ✅  |  ✅
-| Anti Active Detection        |  ❌  |  ✅  |  ✅
-| Anti Hijacking               |  ❌  |  ❌  |  ✅
-| Use TLS1.2 Handshake Server  |  ✅  |  ✅  |  ❌
+| Versions                         |  V1  |  V2  |  V3(loosy) | V3(strict)
+| ----                             | ---- | ---- | ----            | ----
+| TLS Handshake                    |  ✅  |  ✅  |  ✅              | ✅
+| TLS Traffic Encapsulation        |  ❌  |  ✅  |  ✅              | ✅
+| TLS Alert                        |  ❌  |  ❌  |  ✅              | ✅
+| Traffic Integrity Check          |  ❌  |  ❌  |  ✅              | ✅
+| Server Auth                      |  ❌  |  ✅  |  ✅              | ✅
+| Client Auth                      |  ❌  |  ❌  |  ✅              | ✅
+| Anti Replay                      |  ✅  |  ✅  |  ✅              | ✅
+| Anti Active Detection            |  ❌  |  ✅  |  ✅              | ✅
+| Anti Hijacking                   |  ❌  |  ❌  |  ❓\*            | ✅
+| Support TLS1.2 Handshake Server  |  ✅  |  ✅  |  ✅              | ❌
+| Support TLS1.3 Handshake Server  |  ✅  |  ✅  |  ✅              | ✅
+
+\*V3 loosy mode is able to defend against hijacking only if using TLS1.3 Handshake Server.
 
 # Protocol Details and Implement Guide
 [English Version](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-en.md) | [中文版本](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-zh.md)

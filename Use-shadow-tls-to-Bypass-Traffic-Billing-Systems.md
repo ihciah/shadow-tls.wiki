@@ -35,5 +35,3 @@ Just choose one of these 2 solutions:
 2. PC: ShadowTlsBinary+ShadowsocksClient(WSL) / Docker+ShadowsocksClient / other third-party client app
 2. iOS: Surge / ShadowRocket
 3. Android: ShadowTlsBinary+ShadowsocksClient / other third-party client app
-
-Note: If you use surge or shadowrocket, you should should not enable v3 mode on server side since it has not been supported yet(v2 is the default protocol version now).
